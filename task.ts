@@ -89,6 +89,8 @@ export default class Task extends ETL {
         const layer = await this.fetchLayer();
         const env = await this.env(InputSchema);
 
+        if (!/^api(\.[a-z]{2})?$/.test(env.API_Region)) throw new Error('API_Region must be one of: api, api.eu, api.au');
+
         const oauthReq = await fetch(`https://${env.API_Region}.verkada.com/token`, {
             method: 'POST',
             headers: {
